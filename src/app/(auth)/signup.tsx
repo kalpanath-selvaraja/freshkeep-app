@@ -26,10 +26,68 @@ export default function Signup() {
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
 
+ const [submitting, setSubmitting] = useState(false)
+
   const [focusedField, setFocusedField] = useState<
   "email" | "password" | "confirm" | null>(null)
 
-  
+  const [errors, setErrors] = useState<
+  {
+    email?: string ,
+    password?: string ,
+    confirmPassword?: string ,
+    form?: string
+  }
+  >({})
+
+
+  const handleSignup = async () => {
+    const result = signUpSchema.safeParse({email: email.trim(), password, confirmPassword})
+    if(!result.success){
+      const {fieldErrors} = z.flattenError(result.error)
+      
+      setErrors({
+        email: fieldErrors.email?.[0],
+        password: fieldErrors.password?.[0],
+        confirmPassword: fieldErrors.confirmPassword?.[0],
+      })
+      return
+    }
+    
+    setErrors({})
+    setSubmitting(true)
+
+    try{
+
+      await register(email.trim(), confirmPassword)
+      router.replace("/login")
+
+    } catch (error: any) {
+      switch (error.code) {
+        case "auth/email-already-in-use":
+          setErrors({ email: "An account with this email already exists" })
+          break
+        case "auth/invalid-email":
+          setErrors({ email: "Enter a valid email" })
+          break
+        case "auth/weak-password":
+          setErrors({ password: "Password is too weak" })
+          break
+        case "auth/network-request-failed":
+          setErrors({ form: "No internet connection. Check and try again." })
+          break
+        case "auth/too-many-requests":
+          setErrors({ form: "Too many attempts. Try again later." })
+          break
+        default:
+          setErrors({ form: "Couldn't create account. Try again." })
+      }
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
+
   return (
     <KeyboardAvoidingView
       style={styles.keyboardView}
@@ -79,7 +137,9 @@ export default function Signup() {
             />
           </View>
 
-     
+          {/* email error */}
+          {errors.email && <Text style={styles.errorText}>{errors.email}</Text>}
+
           {/* Password Field */}
           <Text style={[styles.label, styles.fieldSpacing]}>Password</Text>
           <View
@@ -113,7 +173,9 @@ export default function Signup() {
             </Pressable>
           </View>
 
-          
+          {/* password error */}
+          {errors.password && <Text style={styles.errorText}>{errors.password}</Text>}
+
           {/* Confirm Password Field */}
           <Text style={[styles.label, styles.fieldSpacing]}>Confirm password</Text>
           <View
@@ -146,15 +208,26 @@ export default function Signup() {
               />
             </Pressable>
           </View>
-        
+          
+          {/* Confirm password error  */}
+          {errors.confirmPassword && (
+            <Text style={styles.errorText}>{errors.confirmPassword}</Text>
+          )}
+
+          {/* form error */}
+          {errors.form && (
+            <Text style={[styles.errorText, { marginTop: 16 }]}>{errors.form}</Text>
+          )}
+
 
           {/* Primary Action Button */}
           <Pressable
             accessibilityRole="button"
-            style={styles.createButton}
+            style={[styles.createButton, submitting && styles.createButtonDisabled]}
+            onPress={handleSignup}
           >
             <Text style={styles.createButtonText}>
-              Create account
+              {submitting ? "Creating ..." : "Create account"}
             </Text>
           </Pressable>
 
@@ -249,6 +322,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
+  createButtonDisabled: {
+    opacity: 0.6,
+  },
   createButtonText: {
     fontSize: 16,
     fontWeight: "700",
@@ -262,5 +338,10 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: "600",
     color: "#2F4A2B",
-  }
+  },
+  errorText: {
+  color: "#B3261E",
+  fontSize: 12,
+  marginTop: 6,
+}
 })
