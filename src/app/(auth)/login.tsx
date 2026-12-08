@@ -1,9 +1,6 @@
 import { Ionicons } from "@expo/vector-icons"
 import { router } from "expo-router"
 import { useState } from "react"
-import { z } from "zod"
-import { loginSchema } from "../../utils/schemas"
-import { login } from "../../services/auth.service"
 import {
   Keyboard,
   KeyboardAvoidingView,
@@ -15,6 +12,9 @@ import {
   TextInput,
   View,
 } from "react-native"
+import { z } from "zod"
+import { login } from "../../services/auth.service"
+import { loginSchema } from "../../utils/schemas"
 
 
 export default function LoginScreen() {
