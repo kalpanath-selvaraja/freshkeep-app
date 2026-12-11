@@ -6,8 +6,8 @@ export const toYMD = (d: Date) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
 export const fromYMD = (s: string) => {
-  const [y, m, d] = s.split('-').map(Number);
-  return new Date(y, m - 1, d);
+  const [year, month, date] = s.split('-').map(Number);
+  return new Date(year, month - 1, date);
 };
 
 // "2 Jan 2027"
