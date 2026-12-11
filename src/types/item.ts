@@ -1,4 +1,5 @@
-export type Category = "dairy" | "drinks" | "produce" | "meat" | "pantry" | "other"
+export const CATEGORIES = ["dairy", "drinks", "produce", "meat", "pantry", "other"] as const
+export type Category = (typeof CATEGORIES)[number]
 export type ItemStatus = "active" | "used" | "expired"
 
 export type Item = {
@@ -11,6 +12,7 @@ export type Item = {
   createdAt: string
   status: ItemStatus
 }
+
 
 
 export type NewItemInput = Omit<Item, "id" | "createdAt" | "status">
