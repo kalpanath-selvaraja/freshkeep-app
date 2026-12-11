@@ -26,7 +26,7 @@ function getBadgeContent(daysRemaining: number) {
   };
 }
 
-// Helper to build the grey line under the item name.
+
 
 function getSubtitle(item: Item) {
   const expiryText = `exp ${formatShort(fromYMD(item.expiryDate))}`;
@@ -41,7 +41,7 @@ function getSubtitle(item: Item) {
 function ItemCard({ item }: { item: Item }) {
   const router = useRouter();
 
-  // Work out the colors and badge text for this item
+
   const daysRemaining = daysLeft(item.expiryDate);
   const tone = toneFor(daysRemaining);
   const badge = getBadgeContent(daysRemaining);
@@ -55,19 +55,19 @@ function ItemCard({ item }: { item: Item }) {
   return (
     <Pressable
       onPress={handlePress}
-      // "pressed" is true while the finger is down, so the card dims slightly
+      // "pressed" is true while the finger is down
       style={
         ({ pressed }) => [
           styles.card, 
           pressed && styles.cardPressed]
       }
     >
-      {/* Left: category icon */}
+      {/* category icon */}
       <View style={[styles.iconTile, { backgroundColor: tone.bg }]}>
         <Ionicons name={CATEGORY_ICONS[item.category]} size={28} color={tone.fg} />
       </View>
 
-      {/* Middle: name and subtitle */}
+      {/*  name and subtitle */}
       <View style={styles.textBlock}>
         <Text style={styles.itemName} numberOfLines={1}>
           {item.name}
@@ -77,7 +77,7 @@ function ItemCard({ item }: { item: Item }) {
         </Text>
       </View>
 
-      {/* Right: days-left badge */}
+      {/*  days-left badge */}
       <View style={[styles.badge, { backgroundColor: tone.bg }]}>
         {badge.number !== null && (
           <Text style={[styles.badgeNumber, { color: tone.fg }]}>{badge.number}</Text>
@@ -104,8 +104,8 @@ const styles = StyleSheet.create({
     elevation: 1,
   },
   cardPressed: {
-    // opacity: 0.95,
-    backgroundColor: COLORS.overlay
+    opacity: 0.95,
+    backgroundColor: COLORS.border
   },
 
   // Category icon
