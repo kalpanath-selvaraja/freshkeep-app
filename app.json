@@ -1,16 +1,17 @@
 {
   "expo": {
-    "name": "FreshKeep-App",
-    "slug": "FreshKeep-App",
+    "name": "FreshKeep",
+    "slug": "FreshKeep",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "freshkeepapp",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "light",
     "ios": {
       "icon": "./assets/expo.icon"
     },
     "android": {
+      "package": "com.kalpanath.freshkeep",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -25,10 +26,11 @@
     },
     "plugins": [
       "expo-router",
+      "expo-notifications",
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
+          "backgroundColor": "#2F4A2B",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
