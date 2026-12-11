@@ -15,6 +15,6 @@ export const login = async (email: string, password: string) => {
   return userCred.user
 }
 
-export const logout = async () => {
+export const logoutUser = async () => {
   await signOut(auth)
 }
