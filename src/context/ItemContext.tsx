@@ -3,6 +3,7 @@ import { useAuth } from "@/hooks/useAuth"
 import { addItem, getAllItems, updateItem, deleteItem, markedAsUsed } from "../services/item.service"
 import { Item, NewItemInput } from "@/types/item"
 import { syncReminders } from "@/services/notification.service"
+import { useSettings } from "@/hooks/useSettings"
 
 type ItemContextType = {
   items: Item[]
@@ -25,15 +26,25 @@ export const ItemContext = createContext<ItemContextType>({
   remove: async () => {},
   markItemUsed: async () => {},
 })
+
+
 export const ItemProvider = ({ children }: { children: ReactNode }) => {
   const { user } = useAuth()
+  const { settings, loading : settingsLoading} = useSettings()
   const [items, setItems] = useState<Item[]>([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    syncReminders(items)
-  }, [items])
+
+    if(settingsLoading) {
+      return
+    }
+
+    syncReminders(items , settings).catch((error) =>
+      console.warn('Reminder sync Failied :' , error)
+    )
+  }, [items , settings, settingsLoading])
 
   const loadItems = useCallback(async () => {
 
