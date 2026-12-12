@@ -1,4 +1,4 @@
-# FreshKeep <picture><source media="(prefers-color-scheme: dark)" srcset="assets/images/notification-icon.png"><source media="(prefers-color-scheme: light)" srcset="assets/images/android-icon-monochrome.png"><img alt="FreshKeep icon" src="assets/images/android-icon-monochrome.png" width="32"></picture>
+# FreshKeep 
 
 **Know what is expiring before it does.**
 
