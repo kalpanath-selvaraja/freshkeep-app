@@ -1,16 +1,31 @@
 import { MaterialIcons } from "@expo/vector-icons"
-import {  Tabs } from "expo-router"
+import { Tabs } from "expo-router"
+import { Pressable } from "react-native"
 
 export default function TabLayout() {
   return (
-    <Tabs screenOptions={{ headerShown: false }}>
+    <Tabs screenOptions={{ 
+      headerShown: false,
+      tabBarButton: ({ref, ...props}) => (
+        <Pressable
+            {...props}
+            android_ripple={undefined}
+            style={({ pressed }) => [
+              props.style,
+              { opacity: pressed ? 0.7 : 1 },
+            ]}
+          />
+        )
+
+
+    }}>
       <Tabs.Screen 
       name="home"
       options={{
          title: "Home",
          tabBarIcon: ({color, focused , size}) => (
           <MaterialIcons 
-            name={focused? "home-work" : "home"}
+            name={focused? "home" : "home"}
             // color={color}
             size={size}
           

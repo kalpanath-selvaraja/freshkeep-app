@@ -1,5 +1,6 @@
 import {
   createUserWithEmailAndPassword,
+  sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signOut,
 } from "firebase/auth"
@@ -18,3 +19,8 @@ export const login = async (email: string, password: string) => {
 export const logoutUser = async () => {
   await signOut(auth)
 }
+
+
+export const resetPassword = async (email: string): Promise<void> => {
+  await sendPasswordResetEmail(auth, email.trim());
+};

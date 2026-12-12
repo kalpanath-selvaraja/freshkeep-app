@@ -2,6 +2,7 @@ import { Ionicons } from "@expo/vector-icons"
 import { router } from "expo-router"
 import { useState } from "react"
 import {
+  Alert,
   Keyboard,
   KeyboardAvoidingView,
   Platform,
@@ -13,7 +14,7 @@ import {
   View,
 } from "react-native"
 import { z } from "zod"
-import { login } from "../../services/auth.service"
+import { login, resetPassword } from "../../services/auth.service"
 import { loginSchema } from "../../utils/schemas"
 
 
@@ -55,6 +56,43 @@ export default function LoginScreen() {
       setSubmitting(false)
     }
   }
+
+
+
+
+  // Add this handler inside your Login screen component:
+  const handleForgotPassword = async () => {
+
+    if (!email.trim()) {
+      Alert.alert(
+        "Email Required",
+        "Please enter your email address in the box above first, then tap Forgot Password."
+      );
+      return;
+    }
+
+    try {
+      await resetPassword(email);
+      
+      Alert.alert(
+        "Check Your Email",
+        `If an account exists for ${email.trim()}, a password reset link has been sent. Check your inbox and spam folder.`
+      );
+    } catch (error: any) {
+      let message = "Failed to send reset email. Please try again.";
+      
+      if (error?.code === "auth/invalid-email") {
+        
+        message = "Please enter a valid email address.";
+    
+      } else if (error?.code === "auth/too-many-requests") {
+    
+        message = "Too many requests. Please wait a few minutes and try again.";
+    
+      }
+      Alert.alert("Password Reset Error", message);
+    }
+  };
 
   return (
     <KeyboardAvoidingView 
@@ -118,6 +156,15 @@ export default function LoginScreen() {
             {errors.password && (
               <Text style={styles.errorText}>{errors.password}</Text>
             )}
+
+            <Pressable
+              accessibilityRole="button"
+              style={styles.forgotLink}
+              onPress={handleForgotPassword}
+            >
+              <Text style={styles.forgotLinkText}>Forgot Password?</Text>
+            </Pressable>
+
 
             {errors.form && (
               <Text style={[styles.errorText, { marginTop: 16 }]}>
@@ -284,4 +331,16 @@ const styles = StyleSheet.create({
   content: {
     flex: 1,
   },
+
+  forgotLink: {
+    alignSelf: "flex-end",
+    marginTop: 10,
+  },
+  forgotLinkText: {
+    fontSize: 13,
+    fontWeight: "600",
+    color: "#2F4A2B",
+  },
+
+
 })
