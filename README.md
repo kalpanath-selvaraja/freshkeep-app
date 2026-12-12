@@ -112,7 +112,9 @@ freshkeep-app/
 
 A standalone Android `.apk` compiled via **EAS Build** (`preview` profile) is available for direct installation without Expo Go:
 
-- **Download APK:** [GitHub Releases](https://github.com/kalpanath-selvaraja/freshkeep-app/releases)
+- **Download APK:** [FreshKeep-v1.0.0.apk](https://github.com/kalpanath-selvaraja/freshkeep-app/releases/download/v1.0.0/FreshKeep-v1.0.0.apk)
+
+- On Android, allow **'Install from unknown sources'** when prompted.
 
 To build a new `.apk` locally with EAS CLI:
 ```bash
